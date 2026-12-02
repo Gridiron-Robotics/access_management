@@ -37,7 +37,7 @@ jobs:
               - '**/*.proto'
 
   cache:
-    uses: $/.github/workflows/cache.yaml
+    uses: ./.github/workflows/cache.yaml
     permissions:
       pull-requests: read
 
@@ -55,10 +55,10 @@ jobs:
           persist-credentials: false
 
       - name: Free disk space
-        uses: $/.github/actions/free-disk-space
+        uses: ./.github/actions/free-disk-space
 
       - name: Install Go and restore cached dependencies
-        uses: $/.github/actions/setup-go
+        uses: ./.github/actions/setup-go
 
       - name: Install tools
         uses: cerbos/actions/install-tools@f8054d41c7cdcaa04f93d8562c462ba3c6c83035 # main
@@ -116,10 +116,10 @@ jobs:
           persist-credentials: false
 
       - name: Free disk space
-        uses: $/.github/actions/free-disk-space
+        uses: ./.github/actions/free-disk-space
 
       - name: Install Go and restore cached dependencies
-        uses: $/.github/actions/setup-go
+        uses: ./.github/actions/setup-go
 
       - name: Install just
         uses: cerbos/actions/install-tools@f8054d41c7cdcaa04f93d8562c462ba3c6c83035 # main
@@ -232,7 +232,7 @@ jobs:
           persist-credentials: false
 
       - name: Generate docs
-        uses: $/.github/actions/antora-docs
+        uses: ./.github/actions/antora-docs
         id: docs
 
   golangci:
@@ -335,10 +335,10 @@ jobs:
           persist-credentials: false
 
       - name: Free disk space
-        uses: $/.github/actions/free-disk-space
+        uses: ./.github/actions/free-disk-space
 
       - name: Install Go and cache dependencies
-        uses: $/.github/actions/setup-go
+        uses: ./.github/actions/setup-go
         with:
           cross_compiling: true
 
@@ -390,7 +390,6 @@ jobs:
       fail-fast: false
       matrix:
         runs-on:
-          - macos-latest
           - [self-hosted, linux, x64]
     runs-on: ${{ matrix.runs-on }}
     timeout-minutes: 10
