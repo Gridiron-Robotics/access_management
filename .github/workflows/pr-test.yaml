@@ -9,7 +9,7 @@ on:
 permissions: {}
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       pull-requests: read
@@ -45,7 +45,7 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.code == 'true' }}
     name: Generate
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions: {}
     steps:
@@ -75,7 +75,7 @@ jobs:
 
   download-test-times:
     name: Download test times
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions: {}
     steps:
@@ -99,7 +99,7 @@ jobs:
       - download-test-times
     if: ${{ needs.changes.outputs.code == 'true' }}
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions: {}
     strategy:
@@ -168,7 +168,7 @@ jobs:
     needs: test
     if: ${{ always() && needs.test.result != 'skipped' }}
     name: Upload test times
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions: {}
     steps:
@@ -220,7 +220,7 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.docs == 'true' }}
     name: Build docs
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions: {}
     steps:
@@ -239,7 +239,7 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.code == 'true' }}
     name: Lint
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions: {}
     steps:
@@ -272,7 +272,7 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.protos == 'true' }}
     name: Proto check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       pull-requests: write
@@ -305,7 +305,7 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.code == 'true' }}
     name: Helm test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions: {}
     steps:
@@ -324,7 +324,7 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.npm == 'true' }}
     name: Build npm packages
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     permissions: {}
     steps:
@@ -391,7 +391,7 @@ jobs:
       matrix:
         runs-on:
           - macos-latest
-          - ubuntu-latest
+          - [self-hosted, linux, x64]
     runs-on: ${{ matrix.runs-on }}
     timeout-minutes: 10
     permissions: {}
@@ -433,7 +433,7 @@ jobs:
 
   test-npm-results:
     name: Check results of npm package tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions: {}
     if: always() && needs.test-npm.result != 'skipped'
     needs:
