@@ -74,6 +74,11 @@ class TestSeverityMapping:
             def shutdown(self):
                 pass
 
+            # Abstract on LogExporter since opentelemetry-sdk 1.45; without
+            # it the double cannot be instantiated.
+            def force_flush(self, timeout_millis: int = 30000) -> bool:
+                return True
+
         provider = LoggerProvider()
         provider.add_log_record_processor(SimpleLogRecordProcessor(_Capture()))
 
