@@ -1,0 +1,53 @@
+# Self-improvement policy for access_management (rsi gridiron_improve schema v1).
+# Lint: `gi check-policy .improve/policy.yaml`. Promotions are approved on the
+# erp_django_middleware change rail (server `ai`, governance.open_harness_change).
+#
+# access_management is a fork of Cerbos and the ERP's authorization layer. Per CLAUDE.md
+# the upstream engine is off-limits, and every ERP access policy is an authz surface, so
+# the whole repo is protected. There are no prompt/SOP/tool-description artifacts:
+# nothing is editable.
+schema_version: 1
+repo: access_management
+profile: erp
+protected:
+  # Upstream Cerbos engine (CLAUDE.md golden rule 1).
+  - "internal/**"
+  - "api/**"
+  - "pkg/**"
+  - "cmd/**"
+  - "private/**"
+  - "schema/**"
+  - "tools/**"
+  - "hack/**"
+  - "e2e/**"
+  - "npm/**"
+  - "docs/**"
+  - "buf.yaml"
+  - "buf.lock"
+  - ".goreleaser.yml"
+  - ".golangci.yaml"
+  - "Dockerfile.cerbos"
+  - "Dockerfile.cerbosctl"
+  # Deployment (Kamal + Helm).
+  - "deploy/**"
+  - "config/**"
+  - ".kamal/**"
+protected_categories:
+  gates: ["harden/**"]
+  ci: [".github/**", ".woodpecker/**"]
+  authz: ["policies/**", "integration/role-catalog.yaml", "integration/erp/**", "integration/horilla/**", "integration/mcp/**", "integration/contracts/**"]
+  approvals: ["policies/governance/**", "integration/HITL_APPROVALS.md"]
+  money: ["policies/finance/**", "policies/commerce/**", "policies/purchasing/**", "policies/sales/**"]
+  verifiers: ["policies/**/*_test.yaml", "policies/**/testdata/**", "integration/tests/**", "internal/test/testdata/**"]
+  heldout: ["**/heldout/**", "**/*baseline*"]
+  dependencies: ["go.mod", "go.sum", "go.work", "Gemfile", "integration/requirements.txt", "**/package.json", "**/package-lock.json"]
+editable: []
+# No held-out eval exists; the one metric gated is the repo's objective gate (harden/verify.sh).
+metrics:
+  tests_failed: {direction: min, hard: {op: "==", value: 0}}
+frozen_suites: {}
+# TODO: set the GitHub login(s) of the human(s) who may promote. The linter requires a
+# non-empty list, so this placeholder stands in; it is not a real login.
+approvers: ["SET-GITHUB-LOGIN"]
+evaluator_family_must_differ: true
+approval_rail: {kind: middleware, server: ai, tool: governance.open_harness_change}
