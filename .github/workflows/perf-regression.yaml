@@ -14,7 +14,7 @@ permissions: {}
 jobs:
   perf-test:
     name: Perf regression test
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.GRIDIRON_RUNNER || '["self-hosted","linux","x64"]') }}
     timeout-minutes: 20
     steps:
       - name: Check out code

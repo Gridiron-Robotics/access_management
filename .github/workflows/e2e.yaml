@@ -14,7 +14,7 @@ permissions: {}
 jobs:
   runE2ETests:
     name: Run E2E Tests
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.GRIDIRON_RUNNER || '["self-hosted","linux","x64"]') }}
     timeout-minutes: 30
     steps:
       - name: Checkout code

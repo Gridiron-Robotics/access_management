@@ -5,7 +5,7 @@ on:
 jobs:
   publishContainers:
     name: Publish Dev Containers
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.GRIDIRON_RUNNER || '["self-hosted","linux","x64"]') }}
     timeout-minutes: 30
     permissions:
       id-token: write
